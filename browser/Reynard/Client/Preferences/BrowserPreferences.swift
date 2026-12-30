@@ -76,8 +76,8 @@ final class BrowserPreferences {
             key("BrowsingSettings", "readerViewFontType"): ReaderViewFontType.serif.rawValue,
             
             // New Tab
-            key("NewTabSettings", "newTabDisplayOption"): NewTabDisplayOption.homepage.rawValue,
-            key("NewTabSettings", "customNewTabURL"): "",
+            key("NewTabSettings", "newTabDisplayOption"): NewTabDisplayOption.customURL.rawValue,
+            key("NewTabSettings", "customNewTabURL"): "https://chatgpt.com",
             
             // Homepage
             key("HomepageSettings", "openingScreen"): HomepageOpeningScreen.homepage.rawValue,

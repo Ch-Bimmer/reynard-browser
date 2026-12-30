@@ -390,8 +390,13 @@ final class TabManager: NSObject {
                 return
             }
             
-            let tab = createTab(selecting: true, mode: .regular)
-            tab.state.showsStartupHomepage = true
+            // GPT-Gecko: open ChatGPT on every fresh app launch while preserving restored tabs.
+            createTab(
+                selecting: true,
+                mode: .regular,
+                url: "https://chatgpt.com",
+                loadImmediately: true
+            )
         }
     }
     

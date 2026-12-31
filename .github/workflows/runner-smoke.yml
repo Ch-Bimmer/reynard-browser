@@ -1,0 +1,43 @@
+name: Runner availability smoke test
+
+on:
+  push:
+    branches:
+      - gpt-gecko-2.2
+    paths:
+      - .github/workflows/runner-smoke.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: runner-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  xcode-27:
+    name: Check xcode-27 runner
+    runs-on: xcode-27
+    timeout-minutes: 10
+    steps:
+      - name: Report runner and SDK versions
+        run: |
+          echo "Runner: $RUNNER_NAME"
+          uname -a
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          xcrun --sdk macosx --show-sdk-version
+
+  macos-26-intel:
+    name: Check macos-26-intel runner
+    runs-on: macos-26-intel
+    timeout-minutes: 10
+    steps:
+      - name: Report runner and SDK versions
+        run: |
+          echo "Runner: $RUNNER_NAME"
+          uname -a
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          xcrun --sdk macosx --show-sdk-version

@@ -12,9 +12,13 @@ permissions:
 jobs:
   runner-check:
     runs-on: macos-26-intel
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
-      - name: Check runner allocation
+      - name: Set up Xcode 27.2
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '27.2'
+      - name: Check runner and toolchain
         run: |
           echo "Runner allocation succeeded"
           echo "Runner: ${RUNNER_NAME}"

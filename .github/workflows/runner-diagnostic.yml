@@ -1,6 +1,7 @@
 name: Runner diagnostic
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - gpt-gecko-2.2

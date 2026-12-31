@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   runner-check:
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 5
     steps:
       - name: Check runner allocation

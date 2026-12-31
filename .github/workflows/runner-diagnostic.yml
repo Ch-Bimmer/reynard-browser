@@ -1,0 +1,22 @@
+name: Runner diagnostic
+
+on:
+  push:
+    branches:
+      - gpt-gecko-2.2
+
+permissions:
+  contents: read
+
+jobs:
+  runner-check:
+    runs-on: xcode-27
+    timeout-minutes: 5
+    steps:
+      - name: Check runner allocation
+        run: |
+          echo "Runner allocation succeeded"
+          echo "Runner: ${RUNNER_NAME}"
+          sw_vers
+          xcodebuild -version
+          swift --version

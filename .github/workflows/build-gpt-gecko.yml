@@ -2,6 +2,11 @@ name: Build GPT-Gecko 2.2
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - gpt-gecko-2.2
+    paths:
+      - '.github/workflows/build-gpt-gecko.yml'
 
 permissions:
   contents: read

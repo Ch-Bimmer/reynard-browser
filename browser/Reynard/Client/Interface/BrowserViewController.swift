@@ -77,6 +77,8 @@ final class BrowserViewController: UIViewController {
     private(set) var startup: TabStartup?
     private var shouldRestoreContentFocus = false
     var isChatGPTFullscreen = false
+    private var isChatGPTToolbarTemporarilyVisible = false
+    private var chatGPTToolbarHideWorkItem: DispatchWorkItem?
     var tabBarDropSessions = Set<ObjectIdentifier>()
     private(set) var browserLayout = BrowserLayout.initial(
         interfaceIdiom: UIDevice.current.userInterfaceIdiom
@@ -240,6 +242,7 @@ final class BrowserViewController: UIViewController {
         RuntimePreferences.apply() // Gecko prefs
         
         configureBrowserInterface()
+        configureChatGPTFullscreenGesture()
         observeNotifications()
         contextMenuCoordinator.configure()
         downloadsCoordinator.startObservingStore()
@@ -314,7 +317,7 @@ final class BrowserViewController: UIViewController {
         let showsHomepage = tabManager.selectedTab?.showsHomepage ?? false
         toolbarController.updateLayout(
             chromeMode: browserLayout.chromeMode,
-            isToolbarEnabled: !(isShowingFullscreenMedia || isChatGPTFullscreen),
+            isToolbarEnabled: !(isShowingFullscreenMedia || (isChatGPTFullscreen && !isChatGPTToolbarTemporarilyVisible)),
             extendsContentBehindToolbar: showsHomepage
         )
         homepageOverlayCoordinator.updateVisibleContentInsets()
@@ -757,6 +760,49 @@ final class BrowserViewController: UIViewController {
         updateBrowserLayout(animated: animated, duration: duration)
     }
     
+    private func configureChatGPTFullscreenGesture() {
+        let gesture = UITapGestureRecognizer(
+            target: self,
+            action: #selector(handleChatGPTFullscreenDoubleTap(_:))
+        )
+        gesture.numberOfTouchesRequired = 2
+        gesture.numberOfTapsRequired = 2
+        gesture.cancelsTouchesInView = false
+        gesture.delaysTouchesBegan = false
+        gesture.delaysTouchesEnded = false
+        view.addGestureRecognizer(gesture)
+    }
+
+    @objc private func handleChatGPTFullscreenDoubleTap(_ gesture: UITapGestureRecognizer) {
+        guard isChatGPTFullscreen else {
+            return
+        }
+
+        if isChatGPTToolbarTemporarilyVisible {
+            hideChatGPTToolbarTemporarily()
+        } else {
+            isChatGPTToolbarTemporarilyVisible = true
+            chatGPTToolbarHideWorkItem?.cancel()
+            applyBrowserLayout(animated: true)
+
+            let hideWorkItem = DispatchWorkItem { [weak self] in
+                self?.hideChatGPTToolbarTemporarily()
+            }
+            chatGPTToolbarHideWorkItem = hideWorkItem
+            DispatchQueue.main.asyncAfter(deadline: .now() + 8, execute: hideWorkItem)
+        }
+    }
+
+    private func hideChatGPTToolbarTemporarily() {
+        chatGPTToolbarHideWorkItem?.cancel()
+        chatGPTToolbarHideWorkItem = nil
+        guard isChatGPTToolbarTemporarilyVisible else {
+            return
+        }
+        isChatGPTToolbarTemporarilyVisible = false
+        applyBrowserLayout(animated: true)
+    }
+
     func applyBrowserLayout(animated: Bool = false) {
         if isChatGPTFullscreen {
             // Hide browser chrome, but keep web content below the iOS status bar
@@ -866,7 +912,7 @@ final class BrowserViewController: UIViewController {
         browserChrome.apply(state: BrowserChrome.State(
             position: browserLayout.chromePosition,
             mode: browserLayout.chromeMode,
-            presentation: (isShowingFullscreenMedia || isChatGPTFullscreen)
+            presentation: (isShowingFullscreenMedia || (isChatGPTFullscreen && !isChatGPTToolbarTemporarilyVisible))
             ? .fullscreenMedia
             : (tabOverview.coversBrowserChrome ? .tabOverview : .browsing),
             search: searchState,

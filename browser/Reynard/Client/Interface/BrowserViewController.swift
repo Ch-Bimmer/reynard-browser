@@ -179,7 +179,7 @@ final class BrowserViewController: UIViewController {
     }
     
     override var prefersStatusBarHidden: Bool {
-        return isShowingFullscreenMedia
+        return isShowingFullscreenMedia || isChatGPTFullscreen
     }
     
     override var childForStatusBarHidden: UIViewController? {
@@ -312,7 +312,7 @@ final class BrowserViewController: UIViewController {
         let showsHomepage = tabManager.selectedTab?.showsHomepage ?? false
         toolbarController.updateLayout(
             chromeMode: browserLayout.chromeMode,
-            isToolbarEnabled: !isShowingFullscreenMedia,
+            isToolbarEnabled: !(isShowingFullscreenMedia || isChatGPTFullscreen),
             extendsContentBehindToolbar: showsHomepage
         )
         homepageOverlayCoordinator.updateVisibleContentInsets()
@@ -758,7 +758,7 @@ final class BrowserViewController: UIViewController {
     func applyBrowserLayout(animated: Bool = false) {
         if isChatGPTFullscreen {
             contentView.applyLayout(
-                ContentView.LayoutState(mode: .standard),
+                ContentView.LayoutState(mode: .fullscreen),
                 topAnchor: view.topAnchor,
                 bottomAnchor: view.bottomAnchor
             )

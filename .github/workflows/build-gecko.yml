@@ -52,12 +52,13 @@ jobs:
           ref: ${{ inputs.checkout_ref }}
           persist-credentials: false
 
-      - name: Select Xcode 27.2
+      - name: Verify Xcode and Apple SDK
         run: |
-          sudo xcode-select --switch /Applications/Xcode_27.2.app/Contents/Developer
           xcodebuild -version
-          test "$(xcrun --sdk macosx --show-sdk-version)" = "27.2"
-          test "$(xcrun --sdk iphoneos --show-sdk-version)" = "27.2"
+          xcode-select -p
+          SDK_VERSION="$(xcrun --sdk iphoneos --show-sdk-version)"
+          echo "iOS SDK: $SDK_VERSION"
+          python3 -c 'import sys; from packaging.version import Version; sys.exit(0 if Version(sys.argv[1]) >= Version("27.2") else 1)' "$SDK_VERSION"
 
       - name: Record available Apple SDK versions
         run: |

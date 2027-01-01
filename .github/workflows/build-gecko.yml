@@ -27,7 +27,7 @@ permissions:
 jobs:
   gecko:
     name: Compile Gecko
-    runs-on: macos-26-intel
+    runs-on: xcode-27
     defaults:
       run:
         shell: bash
@@ -51,6 +51,13 @@ jobs:
         with:
           ref: ${{ inputs.checkout_ref }}
           persist-credentials: false
+
+      - name: Select Xcode 27.2
+        run: |
+          sudo xcode-select --switch /Applications/Xcode_27.2.app/Contents/Developer
+          xcodebuild -version
+          test "$(xcrun --sdk macosx --show-sdk-version)" = "27.2"
+          test "$(xcrun --sdk iphoneos --show-sdk-version)" = "27.2"
 
       - name: Record available Apple SDK versions
         run: |

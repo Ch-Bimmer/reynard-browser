@@ -21,6 +21,16 @@ extension BrowserViewController: AddressBarDelegate, AddressBarGestureDelegate {
         }
         
         let selectedURL = selectedTab?.url
+
+        // Present ChatGPT as a full-screen web app by collapsing browser chrome.
+        // Tapping the bottom edge restores the toolbar through ToolbarController's
+        // existing bottom-area gesture.
+        if let selectedURL,
+           let url = URL(string: selectedURL),
+           url.host == "chatgpt.com" || url.host == "www.chatgpt.com" {
+            toolbarController.collapseUntilReset()
+        }
+
         let hasDisplayText = displayText?.isEmpty == false
         let hasSelectedURL = selectedURL?.isEmpty == false
         browserChrome.setAddressBarText(

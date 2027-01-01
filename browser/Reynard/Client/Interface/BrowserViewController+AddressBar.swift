@@ -22,13 +22,13 @@ extension BrowserViewController: AddressBarDelegate, AddressBarGestureDelegate {
         
         let selectedURL = selectedTab?.url
 
-        // Present ChatGPT as a full-screen web app by collapsing browser chrome.
-        // Tapping the bottom edge restores the toolbar through ToolbarController's
-        // existing bottom-area gesture.
-        if let selectedURL,
-           let url = URL(string: selectedURL),
-           url.host == "chatgpt.com" || url.host == "www.chatgpt.com" {
-            toolbarController.collapseUntilReset()
+        // ChatGPT runs as an edge-to-edge web app: hide browser chrome and
+        // let the Gecko content view occupy the full controller bounds.
+        let opensChatGPT = URL(string: selectedURL ?? "")?.host == "chatgpt.com"
+            || URL(string: selectedURL ?? "")?.host == "www.chatgpt.com"
+        if isChatGPTFullscreen != opensChatGPT {
+            isChatGPTFullscreen = opensChatGPT
+            applyBrowserLayout(animated: false)
         }
 
         let hasDisplayText = displayText?.isEmpty == false

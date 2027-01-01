@@ -1,5 +1,5 @@
 name: Package GPT-Gecko from saved Gecko cache
-# Build final ChatGPT fullscreen gesture package from cached Gecko engine, with white status-bar safe area.
+# Package ChatGPT fullscreen with explicit white status-bar safe-area background.
 
 on:
   workflow_dispatch:

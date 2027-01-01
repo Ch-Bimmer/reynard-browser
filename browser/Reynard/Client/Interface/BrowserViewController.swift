@@ -179,7 +179,9 @@ final class BrowserViewController: UIViewController {
     }
     
     override var prefersStatusBarHidden: Bool {
-        return isShowingFullscreenMedia || isChatGPTFullscreen
+        // Keep the iOS status bar / Dynamic Island safe area for ChatGPT.
+        // Only native fullscreen media should hide the system status bar.
+        return isShowingFullscreenMedia
     }
     
     override var childForStatusBarHidden: UIViewController? {
@@ -757,9 +759,11 @@ final class BrowserViewController: UIViewController {
     
     func applyBrowserLayout(animated: Bool = false) {
         if isChatGPTFullscreen {
+            // Hide browser chrome, but keep web content below the iOS status bar
+            // and Dynamic Island while extending it to the physical bottom edge.
             contentView.applyLayout(
                 ContentView.LayoutState(mode: .fullscreen),
-                topAnchor: view.topAnchor,
+                topAnchor: view.safeAreaLayoutGuide.topAnchor,
                 bottomAnchor: view.bottomAnchor
             )
             tabBar.setVisibility(.hidden, animated: false)

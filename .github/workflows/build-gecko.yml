@@ -60,9 +60,10 @@ jobs:
 
       - name: Free up disk space
         run: |
-          find /Applications -maxdepth 1 -type d -name 'Xcode*.app' ! -path "$MD_APPLE_SDK_ROOT" -exec sudo rm -rf {} +
-          xcrun simctl runtime delete all
-          rm -rf "$ANDROID_HOME"
+          # Keep the active Xcode installation intact on hosted runners.
+          if [ -n "${ANDROID_HOME:-}" ]; then
+            rm -rf "$ANDROID_HOME"
+          fi
 
       - name: Install build tools
         run: |

@@ -76,7 +76,12 @@ final class BrowserViewController: UIViewController {
     private let allowsSidebarHosting: Bool
     private(set) var startup: TabStartup?
     private var shouldRestoreContentFocus = false
-    var isChatGPTFullscreen = false
+    var isChatGPTFullscreen = false {
+        didSet {
+            setNeedsStatusBarAppearanceUpdate()
+            viewIfLoaded?.backgroundColor = isChatGPTFullscreen ? .white : .systemBackground
+        }
+    }
     var isChatGPTToolbarTemporarilyVisible = false
     var chatGPTToolbarHideWorkItem: DispatchWorkItem?
     var tabBarDropSessions = Set<ObjectIdentifier>()

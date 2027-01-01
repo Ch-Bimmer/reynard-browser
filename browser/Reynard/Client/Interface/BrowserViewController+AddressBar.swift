@@ -26,6 +26,11 @@ extension BrowserViewController: AddressBarDelegate, AddressBarGestureDelegate {
         // let the Gecko content view occupy the full controller bounds.
         let opensChatGPT = URL(string: selectedURL ?? "")?.host == "chatgpt.com"
             || URL(string: selectedURL ?? "")?.host == "www.chatgpt.com"
+
+        // The root view extends behind the iOS status bar. Use an explicit white
+        // background for ChatGPT so the safe-area/status-bar region is not black
+        // when the app is running with a dark system appearance.
+        view.backgroundColor = opensChatGPT ? .white : .systemBackground
         if isChatGPTFullscreen != opensChatGPT {
             isChatGPTFullscreen = opensChatGPT
             if !opensChatGPT {

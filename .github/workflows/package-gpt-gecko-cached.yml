@@ -1,5 +1,5 @@
 name: Package GPT-Gecko from saved Gecko cache
-# Build edge-to-edge ChatGPT fullscreen package (cached Gecko engine).
+# Rebuild ChatGPT fullscreen layout using cached Gecko engine (v2).
 
 on:
   workflow_dispatch:

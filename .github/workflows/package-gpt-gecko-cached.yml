@@ -1,5 +1,5 @@
 name: Package GPT-Gecko from saved Gecko cache
-# Package ChatGPT fullscreen with explicit white status-bar safe-area background.
+# Package ChatGPT fullscreen with white safe-area and explicit status-bar refresh.
 
 on:
   workflow_dispatch:

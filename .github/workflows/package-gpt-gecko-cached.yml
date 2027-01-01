@@ -1,0 +1,21 @@
+name: Package GPT-Gecko from saved Gecko cache
+
+on:
+  push:
+    branches:
+      - gpt-gecko-2.2
+    paths:
+      - '.github/workflows/package-gpt-gecko-cached.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Package using completed Gecko build
+    uses: ./.github/workflows/build-app.yml
+    with:
+      checkout_ref: ${{ github.sha }}
+      nightly: false
+      variant: standard
+      gecko_cache_key: gecko-dist-53105888433-standard

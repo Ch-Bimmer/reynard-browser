@@ -28,6 +28,11 @@ extension BrowserViewController: AddressBarDelegate, AddressBarGestureDelegate {
             || URL(string: selectedURL ?? "")?.host == "www.chatgpt.com"
         if isChatGPTFullscreen != opensChatGPT {
             isChatGPTFullscreen = opensChatGPT
+            if !opensChatGPT {
+                chatGPTToolbarHideWorkItem?.cancel()
+                chatGPTToolbarHideWorkItem = nil
+                isChatGPTToolbarTemporarilyVisible = false
+            }
             applyBrowserLayout(animated: false)
         }
 

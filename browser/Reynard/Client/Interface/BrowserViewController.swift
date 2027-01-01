@@ -157,6 +157,11 @@ final class BrowserViewController: UIViewController {
     // MARK: - Lifecycle
     
     override var preferredStatusBarStyle: UIStatusBarStyle {
+        // ChatGPT uses a white page background, so keep system status items dark and visible.
+        if isChatGPTFullscreen {
+            return .darkContent
+        }
+
         if #available(iOS 26.0, *) {
             return .default
         }
@@ -804,6 +809,10 @@ final class BrowserViewController: UIViewController {
     }
 
     func applyBrowserLayout(animated: Bool = false) {
+        // Match the iOS status-bar safe area to ChatGPT's white page without
+        // changing the appearance of other websites.
+        view.backgroundColor = isChatGPTFullscreen ? .white : .systemBackground
+
         if isChatGPTFullscreen {
             // Hide browser chrome, but keep web content below the iOS status bar
             // and Dynamic Island while extending it to the physical bottom edge.

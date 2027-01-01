@@ -1,5 +1,5 @@
 name: Package GPT-Gecko from saved Gecko cache
-# Rebuild ChatGPT fullscreen layout with iOS safe-area top inset (cached Gecko engine).
+# Build ChatGPT safe-area fullscreen and two-finger toolbar toggle (cached Gecko engine).
 
 on:
   workflow_dispatch:

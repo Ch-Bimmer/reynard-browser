@@ -6,9 +6,7 @@ on:
     branches:
       - gpt-gecko-2.2
     paths:
-      - '.github/workflows/build-gpt-gecko.yml'
       - '.github/workflows/build-gecko.yml'
-      - '.github/workflows/build-app.yml'
 
 permissions:
   contents: read
@@ -49,8 +47,8 @@ jobs:
   app-standard:
     name: Package GPT-Gecko TrollStore app
     needs: [gecko-standard-1, gecko-standard-2, gecko-standard-3]
-    # Never package a partial Gecko build. Stage 3 must finish successfully.
-    if: ${{ success() && needs.gecko-standard-3.result == 'success' }}
+    # Package only when a complete Gecko dist was produced by a successful stage.
+    if: ${{ always() && needs.gecko-standard-1.result == 'success' && (needs.gecko-standard-2.result == 'success' || needs.gecko-standard-2.result == 'skipped') && (needs.gecko-standard-3.result == 'success' || needs.gecko-standard-3.result == 'skipped') }}
     uses: ./.github/workflows/build-app.yml
     with:
       checkout_ref: ${{ github.sha }}

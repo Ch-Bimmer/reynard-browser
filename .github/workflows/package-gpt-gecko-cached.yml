@@ -1,6 +1,7 @@
 name: Package GPT-Gecko from saved Gecko cache
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - gpt-gecko-2.2

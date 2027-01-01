@@ -76,6 +76,7 @@ final class BrowserViewController: UIViewController {
     private let allowsSidebarHosting: Bool
     private(set) var startup: TabStartup?
     private var shouldRestoreContentFocus = false
+    var isChatGPTFullscreen = false
     var tabBarDropSessions = Set<ObjectIdentifier>()
     private(set) var browserLayout = BrowserLayout.initial(
         interfaceIdiom: UIDevice.current.userInterfaceIdiom
@@ -755,7 +756,14 @@ final class BrowserViewController: UIViewController {
     }
     
     func applyBrowserLayout(animated: Bool = false) {
-        if isShowingFullscreenMedia {
+        if isChatGPTFullscreen {
+            contentView.applyLayout(
+                ContentView.LayoutState(mode: .standard),
+                topAnchor: view.topAnchor,
+                bottomAnchor: view.bottomAnchor
+            )
+            tabBar.setVisibility(.hidden, animated: false)
+        } else if isShowingFullscreenMedia {
             applyFullscreenLayout()
         } else {
             switch browserLayout.chromeMode {
@@ -854,7 +862,7 @@ final class BrowserViewController: UIViewController {
         browserChrome.apply(state: BrowserChrome.State(
             position: browserLayout.chromePosition,
             mode: browserLayout.chromeMode,
-            presentation: isShowingFullscreenMedia
+            presentation: (isShowingFullscreenMedia || isChatGPTFullscreen)
             ? .fullscreenMedia
             : (tabOverview.coversBrowserChrome ? .tabOverview : .browsing),
             search: searchState,

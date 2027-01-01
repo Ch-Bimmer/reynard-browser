@@ -1,4 +1,5 @@
 name: Package GPT-Gecko from saved Gecko cache
+# Repackage the updated full-screen ChatGPT browser UI.
 
 on:
   workflow_dispatch:

@@ -77,8 +77,8 @@ final class BrowserViewController: UIViewController {
     private(set) var startup: TabStartup?
     private var shouldRestoreContentFocus = false
     var isChatGPTFullscreen = false
-    private var isChatGPTToolbarTemporarilyVisible = false
-    private var chatGPTToolbarHideWorkItem: DispatchWorkItem?
+    var isChatGPTToolbarTemporarilyVisible = false
+    var chatGPTToolbarHideWorkItem: DispatchWorkItem?
     var tabBarDropSessions = Set<ObjectIdentifier>()
     private(set) var browserLayout = BrowserLayout.initial(
         interfaceIdiom: UIDevice.current.userInterfaceIdiom

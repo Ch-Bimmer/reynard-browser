@@ -36,7 +36,7 @@ jobs:
           xcode-select -p
           SDK_VERSION="$(xcrun --sdk iphoneos --show-sdk-version)"
           echo "iOS SDK: $SDK_VERSION"
-          python3 -c 'import sys; from packaging.version import Version; sys.exit(0 if Version(sys.argv[1]) >= Version("27.2") else 1)' "$SDK_VERSION"
+          python3 -c 'import sys; v=tuple(map(int,sys.argv[1].split("."))); sys.exit(0 if v >= (27,2) else 1)' "$SDK_VERSION"
 
       - name: Record available Apple SDK versions
         run: |

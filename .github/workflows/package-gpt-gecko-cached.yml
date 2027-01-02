@@ -1,5 +1,5 @@
 name: Package GPT-Gecko from saved Gecko cache
-# Package ChatGPT fullscreen with white safe-area and explicit status-bar refresh.
+# Package ChatGPT with a dedicated white status-bar safe-area overlay above browser chrome.
 
 on:
   workflow_dispatch:

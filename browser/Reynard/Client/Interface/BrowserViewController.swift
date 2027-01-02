@@ -76,10 +76,19 @@ final class BrowserViewController: UIViewController {
     private let allowsSidebarHosting: Bool
     private(set) var startup: TabStartup?
     private var shouldRestoreContentFocus = false
+    private let chatGPTStatusBarBackgroundView: UIView = {
+        let backgroundView = UIView()
+        backgroundView.translatesAutoresizingMaskIntoConstraints = false
+        backgroundView.backgroundColor = .white
+        backgroundView.isUserInteractionEnabled = false
+        backgroundView.isHidden = true
+        return backgroundView
+    }()
     var isChatGPTFullscreen = false {
         didSet {
             setNeedsStatusBarAppearanceUpdate()
             viewIfLoaded?.backgroundColor = isChatGPTFullscreen ? .white : .systemBackground
+            chatGPTStatusBarBackgroundView.isHidden = !isChatGPTFullscreen
         }
     }
     var isChatGPTToolbarTemporarilyVisible = false
@@ -442,6 +451,9 @@ final class BrowserViewController: UIViewController {
         view.addSubview(contentView)
         view.addSubview(tabOverview)
         view.addSubview(browserChrome)
+        // Keep the iOS status-bar safe area white on ChatGPT pages. This
+        // dedicated layer sits above BrowserChrome without moving web content.
+        view.addSubview(chatGPTStatusBarBackgroundView)
         contentView.configureLayout(
             topAnchor: view.topAnchor,
             bottomAnchor: view.bottomAnchor
@@ -456,6 +468,10 @@ final class BrowserViewController: UIViewController {
             browserChrome.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             browserChrome.topAnchor.constraint(equalTo: view.topAnchor),
             browserChrome.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            chatGPTStatusBarBackgroundView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            chatGPTStatusBarBackgroundView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            chatGPTStatusBarBackgroundView.topAnchor.constraint(equalTo: view.topAnchor),
+            chatGPTStatusBarBackgroundView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
             
             tabOverview.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             tabOverview.trailingAnchor.constraint(equalTo: view.trailingAnchor),

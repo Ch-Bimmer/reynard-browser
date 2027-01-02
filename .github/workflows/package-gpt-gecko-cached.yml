@@ -9,6 +9,10 @@ on:
       - gpt-gecko-2.2
     paths:
       - '.github/workflows/package-gpt-gecko-cached.yml'
+      - '.github/workflows/build-app.yml'
+      - 'browser/Reynard/Client/Interface/BrowserViewController.swift'
+      - 'browser/Reynard/Client/Interface/ContentView/WebContentView.swift'
+      - 'browser/Reynard.xcodeproj/project.pbxproj'
 
 permissions:
   contents: read

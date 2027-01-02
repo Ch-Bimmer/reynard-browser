@@ -1,5 +1,5 @@
 name: Package GPT-Gecko from saved Gecko cache
-# Package ChatGPT with a dedicated white status-bar safe-area overlay above browser chrome.
+# Repackage ChatGPT with updated app identity, URL scheme, and official-style icon.
 
 on:
   workflow_dispatch:

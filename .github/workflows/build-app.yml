@@ -109,6 +109,17 @@ jobs:
       - name: Build Reynard archive
         run: ./tools/release/build-app.sh --no-signing ${{ inputs.nightly && '--nightly' || '' }}
 
+      - name: Verify primary ChatGPT app icon in archive
+        run: |
+          set -euo pipefail
+          APP_PATH="dist/Reynard.xcarchive/Products/Applications/Reynard.app"
+          APP_INFO="$APP_PATH/Info.plist"
+          ICON_NAME="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIconName' "$APP_INFO")"
+          test "$ICON_NAME" = "AppIcon"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIcons:CFBundlePrimaryIcon' "$APP_INFO"
+          test -s "$APP_PATH/Assets.car"
+          echo "Primary app icon is configured as $ICON_NAME and compiled into Assets.car."
+
       - name: Create Reynard.ipa and Reynard-TrollStore.tipa
         if: ${{ inputs.variant == 'standard' }}
         run: |

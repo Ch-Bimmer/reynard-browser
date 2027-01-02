@@ -93,6 +93,19 @@ jobs:
       - name: Install ldid
         run: brew install ldid
 
+      - name: Install official ChatGPT app icon
+        run: |
+          set -euo pipefail
+          LOOKUP="$(curl -fsSL 'https://itunes.apple.com/lookup?id=6448311069&country=jp')"
+          ICON_URL="$(printf '%s' "$LOOKUP" | jq -r '.results[0].artworkUrl512 // empty')"
+          test -n "$ICON_URL"
+          curl -fL "$ICON_URL" -o /tmp/chatgpt-app-icon.png
+          sips -s format png -z 1024 1024 /tmp/chatgpt-app-icon.png --out browser/Reynard/Resources/Assets.xcassets/AppIcon.appiconset/icon.png >/dev/null
+          cp browser/Reynard/Resources/Assets.xcassets/AppIcon.appiconset/icon.png browser/Reynard/Resources/Assets.xcassets/AppIcon.appiconset/icon-dark.png
+          cp browser/Reynard/Resources/Assets.xcassets/AppIcon.appiconset/icon.png browser/Reynard/Resources/Assets.xcassets/AppIcon.appiconset/icon-tint.png
+          file browser/Reynard/Resources/Assets.xcassets/AppIcon.appiconset/icon.png
+          sips -g pixelWidth -g pixelHeight browser/Reynard/Resources/Assets.xcassets/AppIcon.appiconset/icon.png
+
       - name: Build Reynard archive
         run: ./tools/release/build-app.sh --no-signing ${{ inputs.nightly && '--nightly' || '' }}
 

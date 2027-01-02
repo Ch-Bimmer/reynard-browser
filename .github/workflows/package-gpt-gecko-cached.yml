@@ -13,6 +13,7 @@ on:
       - 'browser/Reynard/Client/Interface/BrowserViewController.swift'
       - 'browser/Reynard/Client/Interface/ContentView/WebContentView.swift'
       - 'browser/Reynard.xcodeproj/project.pbxproj'
+      - 'browser/Reynard/Resources/Info.plist'
 
 permissions:
   contents: read

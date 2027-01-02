@@ -185,8 +185,13 @@ final class WebContentView: UIView, UIScrollViewDelegate {
     }
     
     func setFullscreen(_ fullscreen: Bool) {
-        pageBackgroundView.isHidden = fullscreen
-        contentContainerView.backgroundColor = fullscreen ? .black : .systemBackground
+        // Keep the page background visible behind the status-bar safe area and
+        // use the same page color for overscroll/bounce regions. A black
+        // fullscreen container caused black bands during pull gestures.
+        pageBackgroundView.isHidden = false
+        contentContainerView.backgroundColor = fullscreen
+            ? (pageBackgroundView.backgroundColor ?? .white)
+            : .systemBackground
     }
     
     func setVisibility(_ visibility: VisibilityState) {

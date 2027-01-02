@@ -1,5 +1,6 @@
 name: Package GPT-Gecko from saved Gecko cache
 # Repackage ChatGPT with official App Store icon and updated app identity and URL scheme.
+# Trigger final package after official icon workflow change.
 
 on:
   workflow_dispatch:

@@ -76,19 +76,10 @@ final class BrowserViewController: UIViewController {
     private let allowsSidebarHosting: Bool
     private(set) var startup: TabStartup?
     private var shouldRestoreContentFocus = false
-    private let chatGPTStatusBarBackgroundView: UIView = {
-        let backgroundView = UIView()
-        backgroundView.translatesAutoresizingMaskIntoConstraints = false
-        backgroundView.backgroundColor = .white
-        backgroundView.isUserInteractionEnabled = false
-        backgroundView.isHidden = true
-        return backgroundView
-    }()
     var isChatGPTFullscreen = false {
         didSet {
             setNeedsStatusBarAppearanceUpdate()
-            viewIfLoaded?.backgroundColor = isChatGPTFullscreen ? .white : .systemBackground
-            chatGPTStatusBarBackgroundView.isHidden = !isChatGPTFullscreen
+            viewIfLoaded?.backgroundColor = isChatGPTFullscreen ? .clear : .systemBackground
         }
     }
     var isChatGPTToolbarTemporarilyVisible = false
@@ -251,7 +242,7 @@ final class BrowserViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = isChatGPTFullscreen ? .clear : .systemBackground
         
         if sidebarCoordinator.installHostIfNeeded() {
             startup = nil
@@ -451,9 +442,6 @@ final class BrowserViewController: UIViewController {
         view.addSubview(contentView)
         view.addSubview(tabOverview)
         view.addSubview(browserChrome)
-        // Keep the iOS status-bar safe area white on ChatGPT pages. This
-        // dedicated layer sits above BrowserChrome without moving web content.
-        view.addSubview(chatGPTStatusBarBackgroundView)
         contentView.configureLayout(
             topAnchor: view.topAnchor,
             bottomAnchor: view.bottomAnchor
@@ -468,10 +456,6 @@ final class BrowserViewController: UIViewController {
             browserChrome.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             browserChrome.topAnchor.constraint(equalTo: view.topAnchor),
             browserChrome.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            chatGPTStatusBarBackgroundView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            chatGPTStatusBarBackgroundView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            chatGPTStatusBarBackgroundView.topAnchor.constraint(equalTo: view.topAnchor),
-            chatGPTStatusBarBackgroundView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
             
             tabOverview.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             tabOverview.trailingAnchor.constraint(equalTo: view.trailingAnchor),
@@ -830,9 +814,9 @@ final class BrowserViewController: UIViewController {
     }
 
     func applyBrowserLayout(animated: Bool = false) {
-        // Match the iOS status-bar safe area to ChatGPT's white page without
-        // changing the appearance of other websites.
-        view.backgroundColor = isChatGPTFullscreen ? .white : .systemBackground
+        // Let the page background extend behind the status bar. No separate
+        // opaque safe-area overlay is used for ChatGPT fullscreen pages.
+        view.backgroundColor = isChatGPTFullscreen ? .clear : .systemBackground
 
         if isChatGPTFullscreen {
             // Hide browser chrome, but keep web content below the iOS status bar
